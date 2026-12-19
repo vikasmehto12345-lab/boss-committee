@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All reads and writes go through the Cloudflare Worker using its
+    // Google service account. Service accounts bypass these client rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

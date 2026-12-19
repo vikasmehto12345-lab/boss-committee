@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <meta name="api-base-url" content="https://YOUR-WORKER.workers.dev">
+  <title>Boss Committee | Community Pool Management</title>
+  <style>
+    :root{--ink:#17231f;--muted:#6d7b75;--green:#123d32;--green2:#1d604c;--mint:#e8f4ec;--gold:#e5b85c;--line:#e4e9e5;--paper:#f7f8f5;--white:#fff;--red:#a63a36;--shadow:0 12px 36px #163a2c12}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1180px;margin:auto;padding:0 22px}.topbar{background:var(--green);color:white}.topbar-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:var(--green);font-weight:900;font-size:19px}.brand-name{font-weight:800;font-size:19px;letter-spacing:.2px}.brand-tag{font-size:11px;color:#bfd0c7}.top-actions{display:flex;gap:8px}.nav-btn{padding:10px 15px;border:1px solid #ffffff44;background:transparent;color:#e8f2ed;border-radius:10px;font-weight:650}.nav-btn.active,.nav-btn:hover{background:white;color:var(--green)}main{padding:28px 0 70px}.hero{background:linear-gradient(120deg,#123d32,#236049);border-radius:24px;padding:35px 36px;color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center;box-shadow:var(--shadow)}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800;color:#d8bc76}.hero h1{font-size:clamp(29px,4vw,47px);line-height:1.1;margin:10px 0 12px;max-width:650px}.hero p{color:#d8e6de;margin:0;max-width:620px}.hero-side{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:20px}.hero-side strong{display:block;color:#f1d485;font-size:22px;margin-bottom:4px}.hero-side span{font-size:13px;color:#d8e6de}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 15px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.card h3{margin:0 0 5px;font-size:18px}.card-sub{color:var(--muted);font-size:13px;margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#35423c}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3dd;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1d604c18}.field textarea{min-height:82px;resize:vertical}.field small{color:var(--muted);font-size:11px}.price-note{background:var(--mint);border-radius:10px;padding:10px 12px;color:var(--green);font-size:13px;display:flex;justify-content:space-between;gap:12px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.15s}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:var(--green2);transform:translateY(-1px)}.btn-secondary{background:var(--mint);color:var(--green)}.btn-danger{background:#fff0ee;color:var(--red)}.btn-small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.form-actions{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{font-size:12px;color:var(--muted)}.chart-wrap{overflow:auto}.chart{width:100%;border-collapse:collapse;font-size:13px}.chart th,.chart td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.chart th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.pool-chart{max-height:430px;overflow:auto}.pill{display:inline-flex;border-radius:30px;padding:4px 9px;background:var(--mint);color:var(--green);font-size:11px;font-weight:750}.muted{color:var(--muted)}.hide{display:none!important}.page{display:none}.page.active{display:block}.admin-wrap{max-width:940px;margin:0 auto}.login-card{max-width:460px;margin:30px auto}.login-icon{height:48px;width:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:22px;margin-bottom:14px}.error-text{color:var(--red);font-size:13px;min-height:20px}.success-text{color:var(--green2);font-size:13px;min-height:20px}.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.dashboard-head h1{margin:0;font-size:27px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi{padding:16px;background:#fff;border:1px solid var(--line);border-radius:15px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;margin-top:8px;font-size:24px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:7px;margin:18px 0}.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;color:var(--muted);font-weight:700;white-space:nowrap}.tab.active{color:#fff;background:var(--green);border-color:var(--green)}.panel{display:none}.panel.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:white}.data-table{width:100%;border-collapse:collapse;font-size:13px}.data-table th,.data-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.data-table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.table-wrap{overflow:auto}.actions{display:flex;gap:6px;flex-wrap:wrap}.status{font-size:11px;font-weight:750;text-transform:capitalize}.status.pending,.status.due,.status.overdue{color:#a76a11}.status.approved,.status.active,.status.paid{color:var(--green2)}.status.rejected{color:var(--red)}.empty{text-align:center;padding:35px;color:var(--muted)}.bid-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.alert{background:#fff8e9;border:1px solid #f3dfae;border-radius:11px;padding:11px 13px;font-size:12px;color:#785b20;margin:12px 0}.toast{position:fixed;right:20px;bottom:20px;z-index:10;background:#173d32;color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);max-width:350px}.footer{padding:20px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.qr-box{display:flex;align-items:center;gap:16px}.qr-box img{height:108px;width:108px;border:6px solid white;border-radius:8px}.print-only{display:none}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px 23px}.grid,.bid-layout{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar-inner{min-height:68px}.brand-tag{display:none}.shell{padding:0 15px}.section-head{align-items:flex-start;flex-direction:column}.card{padding:18px}.data-table{min-width:680px}.hero-side{display:flex;justify-content:space-between;align-items:center;gap:12px}.qr-box img{height:80px;width:80px}}
+    @media print{body{background:#fff}.topbar,.no-print,form,.footer{display:none!important}.print-only{display:block}.hero{background:#fff;color:#111;box-shadow:none;border:1px solid #aaa}.hero p,.hero-side span{color:#333}.hero-side{border-color:#aaa}.shell{max-width:none}.page{display:none!important}#customerPage{display:block!important}.qr-card{break-inside:avoid}.section-head{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#" aria-label="Boss Committee home">
+        <span class="brand-mark">BC</span><span><span class="brand-name">Boss Committee</span><br><span class="brand-tag">Community pool management</span></span>
+      </a>
+      <nav class="top-actions" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="customer">Customer</button>
+        <button class="nav-btn" data-page="admin">Admin</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="customerPage" class="page active">
+      <div class="hero">
+        <div><span class="eyebrow">Together, with clarity</span><h1>A simpler way to manage your committee pool.</h1><p>Explore 12-month pool options, see the monthly contribution upfront, and send your membership request securely.</p></div>
+        <div class="hero-side"><div><strong>12 months</strong><span>Clear monthly contribution</span></div><div><strong>₹10k–₹2L</strong><span>Choose a pool that suits you</span></div></div>
+      </div>
+      <div class="section-head"><div><h2>Join a committee</h2><p>Complete the form to submit a request for review.</p></div><button class="btn btn-secondary no-print" id="printStandee" type="button">Print QR standee</button></div>
+      <div class="grid">
+        <section class="card">
+          <h3>Customer details</h3><p class="card-sub">Fields marked * are required. Your details are visible only to the authorized committee admin.</p>
+          <form id="joinForm">
+            <div class="form-grid">
+              <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="name" autocomplete="name" maxlength="100" required></div>
+              <div class="field"><label for="fatherName">Father's name *</label><input id="fatherName" name="fatherName" maxlength="100" required></div>
+              <div class="field"><label for="aadhaar">Aadhaar number *</label><input id="aadhaar" name="aadhaar" inputmode="numeric" pattern="[0-9 ]{12,14}" maxlength="14" placeholder="12 digits" required><small>Used only for committee membership verification.</small></div>
+              <div class="field"><label for="poolAmount">Pool amount *</label><select id="poolAmount" name="poolAmount" required></select></div>
+              <div class="field"><label for="mobile">Mobile number *</label><input id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" required></div>
+              <div class="field"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" name="whatsapp" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" required></div>
+              <div class="field full"><label for="address">Full address *</label><textarea id="address" name="address" maxlength="500" required></textarea></div>
+              <div class="field"><label for="customerPhoto">Customer photo (optional)</label><input id="customerPhoto" type="file" accept="image/*"><small>Local preview only; the file is not sent or stored.</small><img id="photoPreview" class="hide" alt="Selected customer photo preview" style="max-width:100px;max-height:100px;border-radius:10px"></div>
+              <div class="field"><label for="aadhaarFile">Aadhaar image (optional)</label><input id="aadhaarFile" type="file" accept="image/*,.pdf,application/pdf"><small>Local preview only; the file is not sent or stored.</small><span id="aadhaarFileName" class="muted"></span></div>
+              <div class="field full"><div class="price-note"><span>Monthly contribution (12 equal installments)</span><strong id="monthlyAmount">₹834 / month</strong></div></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="joinSubmit">Submit membership request</button><span class="notice">By submitting, you confirm these details are accurate.</span></div>
+            <p id="joinMessage" class="success-text" role="status"></p>
+          </form>
+        </section>
+        <aside>
+          <section class="card qr-card print-only">
+            <h3>Join Boss Committee</h3><p class="card-sub">Scan this code to open the membership form.</p>
+            <div class="qr-box"><img id="joinQr" alt="QR code for the customer join page"><span id="joinUrl" style="word-break:break-all"></span></div>
+          </section>
+          <section class="card no-print">
+            <h3>12-month payment chart</h3><p class="card-sub">No fees or bidding discount included. The final installment may be adjusted by a few paise to match the pool total.</p>
+            <div class="pool-chart"><div class="chart-wrap"><table class="chart"><thead><tr><th>Pool</th><th>Monthly</th><th>Term</th></tr></thead><tbody id="poolChart"></tbody></table></div></div>
+          </section>
+          <section class="card no-print" style="margin-top:18px">
+            <h3>What happens next?</h3><p class="card-sub">Your request is reviewed by the committee admin. If approved, you will receive a member code and payment details.</p>
+            <div class="pill">Request status: pending review</div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="adminPage" class="page">
+      <div id="loginPanel" class="admin-wrap">
+        <section class="card login-card">
+          <div class="login-icon">✦</div><h2 style="margin:0 0 4px">Admin sign in</h2>
+          <p class="card-sub">A one-time code will be sent to the authorized admin email. Codes expire after 10 minutes.</p>
+          <form id="otpRequestForm">
+            <div class="field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="email" placeholder="Enter your admin email" required></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="sendOtp">Send email code</button></div>
+          </form>
+          <form id="otpVerifyForm" class="hide" style="margin-top:18px">
+            <div class="field"><label for="otpCode">6-digit verification code</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="verifyOtp">Verify and sign in</button><button class="btn btn-secondary" type="button" id="changeEmail">Change email</button></div>
+          </form>
+          <p id="loginMessage" class="error-text" role="status"></p>
+          <p class="notice">Access is restricted to the single admin email configured on the server.</p>
+        </section>
+      </div>
+
+      <div id="dashboard" class="hide">
+        <div class="dashboard-head"><div><span class="eyebrow" style="color:var(--green2)">Admin workspace</span><h1>Committee overview</h1></div><button class="btn btn-secondary" id="logoutBtn">Sign out</button></div>
+        <div class="kpis">
+          <div class="kpi"><span>Active pools</span><strong id="kpiPools">0</strong></div>
+          <div class="kpi"><span>Total collected</span><strong id="kpiCollected">₹0</strong></div>
+          <div class="kpi"><span>Pending approvals</span><strong id="kpiApprovals">0</strong></div>
+          <div class="kpi"><span>Pending dues</span><strong id="kpiDues">₹0</strong></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-panel="requestsPanel">Approvals</button>
+          <button class="tab" data-panel="settlementsPanel">Member settlements</button>
+          <button class="tab" data-panel="biddingPanel">Bidding room</button>
+        </div>
+        <section id="requestsPanel" class="panel active card">
+          <div class="section-head" style="margin:0 0 14px"><div><h2>Pending approvals</h2><p>Approve requests to generate a pool-specific member code.</p></div><button class="btn btn-secondary btn-small" id="refreshBtn">Refresh</button></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Request</th><th>Customer</th><th>Pool</th><th>Contact</th><th>Submitted</th><th>Actions</th></tr></thead><tbody id="requestsRows"></tbody></table></div>
+        </section>
+        <section id="settlementsPanel" class="panel card">
+          <div class="section-head" style="margin:0 0 14px"><div><h2>Member settlements</h2><p>Search members, filter by pool, call or send a WhatsApp reminder.</p></div></div>
+          <div class="toolbar"><input id="memberSearch" type="search" placeholder="Search name or member code"><select id="poolFilter"><option value="">All pools</option></select></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Member</th><th>Pool</th><th>Monthly</th><th>Due</th><th>Contact</th><th>Actions</th></tr></thead><tbody id="membersRows"></tbody></table></div>
+        </section>
+        <section id="biddingPanel" class="panel card">
+          <div class="section-head" style="margin:0 0 14px"><div><h2>Live monthly bidding room</h2><p>Bids are recorded with server time and can only be entered on the first day of a month.</p></div></div>
+          <div class="alert">This dashboard records bids entered by the admin after verifying the member. The highest recorded bid is selected as winner; confirm that this matches your committee rules before use.</div>
+          <div class="bid-layout">
+            <form id="bidForm" class="card" style="box-shadow:none">
+              <h3>Record member bid</h3><p class="card-sub">Admin-only entry; the server supplies the timestamp.</p>
+              <div class="field"><label for="bidPool">Pool</label><select id="bidPool" required></select></div>
+              <div class="field" style="margin-top:12px"><label for="bidMember">Member registration code</label><input id="bidMember" placeholder="BC-P100-001" required></div>
+              <div class="field" style="margin-top:12px"><label for="bidAmount">Bid amount (₹)</label><input id="bidAmount" type="number" min="1" step="1" required></div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Record bid</button></div>
+            </form>
+            <div>
+              <div class="toolbar"><select id="finalizePool"></select><button class="btn btn-primary btn-small" id="finalizeBtn" type="button">Finalize winner</button></div>
+              <div class="table-wrap"><table class="data-table"><thead><tr><th>Member code</th><th>Pool</th><th>Bid</th><th>Server time</th></tr></thead><tbody id="bidsRows"></tbody></table></div>
+              <p class="notice" style="margin-top:12px">Finalization locks a payout record for the current month and pool.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer no-print"><div class="shell">Boss Committee · Handle member identity information responsibly. This site does not process payments.</div></footer>
+  <div id="toast" class="toast hide" role="status"></div>
+  <script>
+    "use strict";
+    const API_BASE = document.querySelector('meta[name="api-base-url"]').content.replace(/\/$/, "");
+    const ADMIN_WA = "917065965752";
+    const amounts = Array.from({length: 20}, (_, i) => (i + 1) * 10000);
+    const app = { token: sessionStorage.getItem("bcAdminToken") || "", data: null, toastTimer: null };
+    const $ = (selector) => document.querySelector(selector);
+    const formatMoney = (value) => `₹${Math.round(Number(value) || 0).toLocaleString("en-IN")}`;
+    const formatMonthly = (value) => `₹${(Number(value) || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const showToast = (message) => { const toast=$("#toast"); toast.textContent=message; toast.classList.remove("hide"); clearTimeout(app.toastTimer); app.toastTimer=setTimeout(()=>toast.classList.add("hide"),4000); };
+    const api = async (path, options={}) => {
+      if (!API_BASE || API_BASE.includes("YOUR-WORKER")) throw new Error("Set the Worker URL in index.html before deploying the site.");
+      const headers = {"content-type":"application/json",...(options.headers||{})};
+      if (app.token && path.startsWith("/api/admin/")) headers.authorization=`Bearer ${app.token}`;
+      const response = await fetch(`${API_BASE}${path}`, {...options,headers});
+      const result = await response.json().catch(()=>({error:"The server returned an invalid response."}));
+      if (!response.ok) {
+        if (response.status===401 && path.startsWith("/api/admin/")) signOut();
+        throw new Error(result.error||"Request failed.");
+      }
+      return result;
+    };
+
+    function initPools() {
+      const select=$("#poolAmount");
+      select.innerHTML=amounts.map(amount=>`<option value="${amount}">${formatMoney(amount)}</option>`).join("");
+      select.addEventListener("change",updateMonthly);
+      updateMonthly();
+      $("#poolChart").innerHTML=amounts.map(amount=>`<tr><td>${formatMoney(amount)}</td><td>${formatMonthly(amount/12)}</td><td>12 months</td></tr>`).join("");
+      const joinUrl=`${location.origin}${location.pathname}?tab=join`;
+      $("#joinUrl").textContent=joinUrl;
+      $("#joinQr").src=`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(joinUrl)}`;
+    }
+    function updateMonthly(){     $("#monthlyAmount").textContent=`${formatMonthly(Number($("#poolAmount").value)/12)} / month`; }
+    function setPage(name) {
+      document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===`${name}Page`));
+      document.querySelectorAll(".nav-btn").forEach(button=>button.classList.toggle("active",button.dataset.page===name));
+      const url=new URL(location.href);url.searchParams.set("tab",name==="customer"?"join":"admin");history.replaceState(null,"",url);
+      if(name==="admin"&&app.token) loadDashboard();
+    }
+    document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>setPage(button.dataset.page)));
+    $("#printStandee").addEventListener("click",()=>window.print());
+    $("#customerPhoto").addEventListener("change",event=>{
+      const file=event.target.files[0],preview=$("#photoPreview");
+      if(!file){preview.classList.add("hide");return;}
+      preview.src=URL.createObjectURL(file);preview.classList.remove("hide");
+    });
+    $("#aadhaarFile").addEventListener("change",event=>{
+      $("#aadhaarFileName").textContent=event.target.files[0]?.name||"";
+    });
+
+    $("#joinForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const button=$("#joinSubmit"),message=$("#joinMessage");
+      button.disabled=true;message.className="success-text";message.textContent="Submitting your request…";
+      const values=Object.fromEntries(new FormData(event.currentTarget).entries());
+      values.poolAmount=Number(values.poolAmount);
+      try{
+        const result=await api("/api/public/join",{method:"POST",body:JSON.stringify(values)});
+        const text=`Hello, I submitted Boss Committee request ${result.requestNo}. Please share the next steps.`;
+        message.innerHTML=`Request <strong>${escapeHtml(result.requestNo)}</strong> submitted successfully. <a target="_blank" rel="noopener" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}">Continue on WhatsApp</a>`;
+        event.currentTarget.reset();$("#poolAmount").value=amounts[0];updateMonthly();
+      }catch(error){message.className="error-text";message.textContent=error.message;}
+      finally{button.disabled=false;}
+    });
+
+    $("#otpRequestForm").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("#sendOtp"),message=$("#loginMessage");
+      button.disabled=true;message.className="success-text";message.textContent="Sending verification code…";
+      try{
+        const email=$("#adminEmail").value.trim().toLowerCase();
+        await api("/api/admin/request-otp",{method:"POST",body:JSON.stringify({email})});
+        $("#otpVerifyForm").classList.remove("hide");$("#otpCode").focus();
+        message.textContent="If the email is authorized, a sign-in code has been sent.";
+      }catch(error){message.className="error-text";message.textContent=error.message;}
+      finally{button.disabled=false;}
+    });
+    $("#otpVerifyForm").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("#verifyOtp"),message=$("#loginMessage");
+      button.disabled=true;message.className="success-text";message.textContent="Verifying code…";
+      try{
+        const result=await api("/api/admin/verify-otp",{method:"POST",body:JSON.stringify({email:$("#adminEmail").value.trim().toLowerCase(),code:$("#otpCode").value})});
+        app.token=result.token;sessionStorage.setItem("bcAdminToken",app.token);message.textContent="Signed in.";
+        await loadDashboard();
+      }catch(error){message.className="error-text";message.textContent=error.message;}
+      finally{button.disabled=false;}
+    });
+    $("#changeEmail").addEventListener("click",()=>{$("#otpVerifyForm").classList.add("hide");$("#otpCode").value="";$("#loginMessage").textContent="";});
+    $("#logoutBtn").addEventListener("click",signOut);
+    function signOut(){app.token="";app.data=null;sessionStorage.removeItem("bcAdminToken");$("#dashboard").classList.add("hide");$("#loginPanel").classList.remove("hide");$("#otpVerifyForm").classList.add("hide");$("#otpCode").value="";$("#loginMessage").textContent="You have been signed out.";}
+
+    async function loadDashboard(){
+      if(!app.token)return;
+      $("#loginPanel").classList.add("hide");$("#dashboard").classList.remove("hide");
+      try{app.data=await api("/api/admin/overview");renderDashboard();}
+      catch(error){showToast(error.message);}
+    }
+    function renderDashboard(){
+      const data=app.data||{pools:[],requests:[],members:[],ledger:[],bids:[],payouts:[]};
+      const activePools=data.pools.filter(item=>item.status==="active");
+      const paidTotal=data.ledger.filter(item=>item.status==="paid").reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+      const dueTotal=data.ledger.filter(item=>["due","pending","overdue"].includes(String(item.status).toLowerCase())).reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+      $("#kpiPools").textContent=activePools.length;
+      $("#kpiCollected").textContent=formatMoney(paidTotal);
+      $("#kpiApprovals").textContent=data.requests.filter(item=>item.status==="pending").length;
+      $("#kpiDues").textContent=formatMoney(dueTotal);
+      const pending=data.requests.filter(item=>item.status==="pending");
+      $("#requestsRows").innerHTML=pending.length?pending.map(request=>`<tr><td><strong>${escapeHtml(request.id)}</strong></td><td><strong>${escapeHtml(request.name)}</strong><br><span class="muted">${escapeHtml(request.fatherName)}</span><details style="margin-top:5px"><summary class="muted">Private details</summary><small>Aadhaar: ${escapeHtml(request.aadhaar||"Not available")}<br>Address: ${escapeHtml(request.address||"Not available")}</small></details></td><td>${escapeHtml(request.poolId)}<br>${formatMoney(request.poolAmount)}</td><td>${escapeHtml(request.mobile)}<br>${escapeHtml(request.whatsapp)}</td><td>${escapeHtml((request.createdAt||"").slice(0,10))}</td><td><div class="actions"><button class="btn btn-primary btn-small" data-action="approve" data-id="${escapeHtml(request.id)}">Approve</button><button class="btn btn-danger btn-small" data-action="reject" data-id="${escapeHtml(request.id)}">Reject</button></div></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No requests waiting for approval.</td></tr>`;
+      fillPoolFilters(data);
+      renderMembers();
+      const bids=data.bids.slice().sort((a,b)=>String(b.timestamp||"").localeCompare(String(a.timestamp||"")));
+      $("#bidsRows").innerHTML=bids.length?bids.map(bid=>`<tr><td>${escapeHtml(bid.registrationCode)}</td><td>${escapeHtml(bid.poolId)}</td><td>${formatMoney(bid.amount)}</td><td>${escapeHtml((bid.timestamp||"").replace("T"," ").slice(0,16))}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No bids recorded yet.</td></tr>`;
+    }
+    function fillPoolFilters(data){
+      const pools=[...new Set(data.members.map(member=>member.poolId).filter(Boolean))].sort();
+      $("#poolFilter").innerHTML=`<option value="">All pools</option>${pools.map(id=>`<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`).join("")}`;
+      const options=pools.map(id=>`<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`).join("");
+      $("#bidPool").innerHTML=options;$("#finalizePool").innerHTML=options;
+    }
+    function renderMembers(){
+      const data=app.data||{members:[],ledger:[]},search=$("#memberSearch").value.trim().toLowerCase(),pool=$("#poolFilter").value;
+      const rows=data.members.filter(member=>(!pool||member.poolId===pool)&&(!search||`${member.name} ${member.registrationCode}`.toLowerCase().includes(search)));
+      $("#membersRows").innerHTML=rows.length?rows.map(member=>{
+        const due=data.ledger.filter(item=>item.memberId===member.id&&["due","pending","overdue"].includes(String(item.status).toLowerCase()));
+        const dueAmount=due.reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+        const phone=String(member.mobile||"").replace(/\D/g,""),wa=String(member.whatsapp||member.mobile||"").replace(/\D/g,"");
+        const paidButton=due.length?`<button class="btn btn-primary btn-small" data-action="paid" data-id="${escapeHtml(due[0].id)}">Mark paid</button>`:"<span class='pill'>Up to date</span>";
+        return `<tr><td><strong>${escapeHtml(member.name)}</strong><br><span class="muted">${escapeHtml(member.registrationCode)}</span></td><td>${escapeHtml(member.poolId)}</td><td>${formatMonthly(member.monthlyInstallment)}</td><td>${formatMoney(dueAmount)} <span class="muted">(${due.length})</span></td><td><div class="actions">${phone?`<a class="btn btn-secondary btn-small" href="tel:${escapeHtml(phone)}">Call</a>`:""}${wa?`<a class="btn btn-secondary btn-small" target="_blank" rel="noopener" href="https://wa.me/${escapeHtml(wa)}?text=${encodeURIComponent(`Hello ${member.name}, this is a reminder about your Boss Committee installment.`)}">Remind</a>`:""}</div></td><td>${paidButton}</td></tr>`;
+      }).join(""):`<tr><td colspan="6" class="empty">No members match this search.</td></tr>`;
+    }
+    document.querySelectorAll(".tabs .tab").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll(".tabs .tab").forEach(item=>item.classList.toggle("active",item===button));
+      document.querySelectorAll(".panel").forEach(panel=>panel.classList.toggle("active",panel.id===button.dataset.panel));
+    }));
+    $("#requestsRows").addEventListener("click",async event=>{
+      const button=event.target.closest("[data-action]");if(!button)return;
+      const action=button.dataset.action,id=button.dataset.id;button.disabled=true;
+      try{const result=await api(`/api/admin/requests/${encodeURIComponent(id)}/${action}`,{method:"POST",body:"{}"});showToast(result.message);await loadDashboard();}
+      catch(error){showToast(error.message);button.disabled=false;}
+    });
+    $("#membersRows").addEventListener("click",async event=>{
+      const button=event.target.closest('[data-action="paid"]');if(!button)return;button.disabled=true;
+      try{const result=await api(`/api/admin/ledger/${encodeURIComponent(button.dataset.id)}/paid`,{method:"POST",body:"{}"});showToast(result.message);await loadDashboard();}
+      catch(error){showToast(error.message);button.disabled=false;}
+    });
+    $("#memberSearch").addEventListener("input",renderMembers);
+    $("#poolFilter").addEventListener("change",renderMembers);
+    $("#refreshBtn").addEventListener("click",loadDashboard);
+    $("#bidForm").addEventListener("submit",async event=>{
+      event.preventDefault();const button=event.currentTarget.querySelector("button[type=submit]");button.disabled=true;
+      try{const result=await api("/api/admin/bids",{method:"POST",body:JSON.stringify({poolId:$("#bidPool").value,registrationCode:$("#bidMember").value.trim(),amount:Number($("#bidAmount").value)})});showToast(result.message);event.currentTarget.reset();await loadDashboard();}
+      catch(error){showToast(error.message);}
+      finally{button.disabled=false;}
+    });
+    $("#finalizeBtn").addEventListener("click",async event=>{
+      const button=event.currentTarget,poolId=$("#finalizePool").value;if(!poolId){showToast("Select a pool first.");return;}
+      button.disabled=true;
+      try{const result=await api("/api/admin/bids/finalize",{method:"POST",body:JSON.stringify({poolId})});showToast(`${result.message} Winner: ${result.payout.registrationCode}`);await loadDashboard();}
+      catch(error){showToast(error.message);}
+      finally{button.disabled=false;}
+    });
+
+    initPools();
+    const queryTab=new URLSearchParams(location.search).get("tab");
+    if(queryTab==="admin")setPage("admin");
+  </script>
+</body>
+</html>
